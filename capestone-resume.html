@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Resume - Zola Huna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================
+       HORNETS PALETTE
+       Black #0b0e13 · Teal #00788C / #00BDCF · Purple #1D1160
+    ===================================================== */
+    :root {
+      --teal:        #00788C;
+      --teal-bright: #00BDCF;
+      --teal-dim:    rgba(0,120,140,0.13);
+      --teal-glow:   rgba(0,189,207,0.18);
+      --purple:      #1D1160;
+      --purple-mid:  #2d1d8a;
+      --purple-dim:  rgba(29,17,96,0.35);
+      --black:       #0b0e13;
+      --black2:      #0f1318;
+      --black3:      #141920;
+      --text:        #dde8f0;
+      --muted:       #4a6070;
+      --rule:        rgba(0,189,207,0.2);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9998;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      opacity: 0.45;
+    }
+
+    /* ── STICKY NAV ────────────────────────────────────── */
+    .topnav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(11,14,19,0.93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 58px;
+    }
+    .topnav-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 4px;
+      color: var(--teal-bright); text-decoration: none;
+    }
+    .topnav-links { display: flex; gap: 2px; }
+    .topnav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .topnav-links a:hover {
+      color: var(--teal-bright);
+      border-color: var(--rule);
+      background: var(--teal-dim);
+    }
+
+    /* ── HERO ──────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(0,120,140,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 45% at 85% 85%, rgba(29,17,96,0.45) 0%, transparent 55%),
+        var(--black);
+    }
+
+    /* Grid bg */
+    .hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(var(--rule) 1px, transparent 1px),
+        linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0.28;
+    }
+
+    /* Big BG letter */
+    .hero-deco {
+      position: absolute; right: -30px; bottom: -40px;
+      font-family: 'Bebas Neue', sans-serif; font-size: 380px;
+      line-height: 1; color: transparent;
+      -webkit-text-stroke: 1px rgba(0,120,140,0.08);
+      pointer-events: none; user-select: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--teal-bright);
+      border: 1px solid rgba(0,189,207,0.3);
+      padding: 6px 18px; margin-bottom: 28px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    /* Profile photo */
+    .hero-photo {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--teal-bright);
+      object-fit: cover;
+      display: block; margin: 0 auto 26px;
+      box-shadow: 0 0 0 6px rgba(0,189,207,0.08), 0 0 50px rgba(0,189,207,0.2);
+      animation: fadeUp 0.7s ease 0.05s both;
+      transition: box-shadow 0.3s;
+    }
+    .hero-photo:hover {
+      box-shadow: 0 0 0 6px rgba(0,189,207,0.15), 0 0 70px rgba(0,189,207,0.35);
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(60px, 14vw, 130px);
+      line-height: 0.88; letter-spacing: 3px; color: #fff;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .hero-name span {
+      display: block;
+      -webkit-text-stroke: 2px var(--teal-bright);
+      color: transparent;
+    }
+
+    .hero-role {
+      font-family: 'DM Mono', monospace; font-size: 12px;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--teal-bright); margin: 18px 0 8px;
+      animation: fadeUp 0.7s ease 0.18s both;
+    }
+
+    .hero-sub {
+      font-size: 15px; color: var(--muted);
+      font-weight: 300; font-style: italic;
+      max-width: 500px; margin: 0 auto 32px;
+      animation: fadeUp 0.7s ease 0.22s both;
+    }
+
+    /* Stats row */
+    .hero-stats {
+      display: flex; gap: 0; margin: 0 auto 40px;
+      border: 1px solid var(--rule);
+      animation: fadeUp 0.7s ease 0.28s both;
+    }
+    .stat {
+      padding: 18px 32px; text-align: center;
+      border-right: 1px solid var(--rule);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px; color: var(--teal-bright); line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); margin-top: 4px;
+    }
+
+    /* Nav buttons */
+    .hero-nav {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.7s ease 0.34s both;
+    }
+    .hero-btn {
+      padding: 11px 24px;
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none; transition: all 0.22s;
+    }
+    .hero-btn.primary { background: var(--teal-bright); color: var(--black); }
+    .hero-btn.primary:hover { background: #fff; }
+    .hero-btn.outline { border: 1px solid var(--rule); color: var(--teal-bright); }
+    .hero-btn.outline:hover { background: var(--teal-dim); border-color: var(--teal-bright); }
+    .hero-btn.purple-outline { border: 1px solid rgba(45,29,138,0.6); color: #8877dd; }
+    .hero-btn.purple-outline:hover { background: var(--purple-dim); border-color: var(--purple-mid); }
+
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    /* ── STRIPE ────────────────────────────────────────── */
+    .stripe {
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--teal-bright) 0, var(--teal-bright) 20px,
+        var(--purple) 20px, var(--purple) 40px,
+        #141920 40px, #141920 60px
+      );
+      opacity: 0.7;
+    }
+
+    /* ── LAYOUT WRAPPER ────────────────────────────────── */
+    .wrap { max-width: 960px; margin: 0 auto; padding: 80px 40px; }
+
+    /* ── SECTION HEADER ────────────────────────────────── */
+    .sec-eyebrow {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--teal-bright); display: block; margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 5.5vw, 60px);
+      letter-spacing: 2px; color: #fff; line-height: 1;
+    }
+    .sec-title .acc { color: var(--teal-bright); }
+    .sec-title .pacc { color: #7766cc; }
+    .sec-rule {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--teal-bright), transparent);
+      margin: 12px 0 44px;
+    }
+    .sec-rule.purple {
+      background: linear-gradient(90deg, var(--purple-mid), transparent);
+    }
+
+    /* ── SUMMARY ───────────────────────────────────────── */
+    .summary-box {
+      background: var(--black2);
+      border-left: 4px solid var(--teal-bright);
+      padding: 28px 32px;
+      font-size: 16px; line-height: 1.85; color: #9aaabb;
+      font-weight: 300;
+    }
+    .summary-box b { color: var(--teal-bright); font-weight: 600; }
+
+    /* ── COMPETENCIES ──────────────────────────────────── */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 3px;
+    }
+    .comp-item {
+      background: var(--black2);
+      border-left: 3px solid transparent;
+      padding: 14px 18px;
+      font-size: 14px; color: #7a8a9a;
+      display: flex; align-items: flex-start; gap: 12px;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .comp-item::before {
+      content: '▸'; color: var(--teal-bright);
+      font-size: 11px; flex-shrink: 0; margin-top: 2px;
+    }
+    .comp-item:hover {
+      border-left-color: var(--teal-bright);
+      background: var(--teal-dim); color: var(--text);
+    }
+    .comp-item b { color: var(--text); }
+
+    /* ── EXPERIENCE ────────────────────────────────────── */
+    .exp-card {
+      background: var(--black2);
+      border-left: 3px solid var(--purple-mid);
+      padding: 28px 32px;
+      margin-bottom: 3px;
+      transition: border-left-color 0.3s;
+    }
+    .exp-card:hover { border-left-color: var(--teal-bright); }
+
+    .exp-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 6px;
+    }
+    .exp-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(20px, 3vw, 28px);
+      letter-spacing: 1px; color: #fff; line-height: 1;
+    }
+    .exp-date {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--teal-bright);
+      background: var(--teal-dim);
+      border: 1px solid var(--rule);
+      padding: 4px 12px; white-space: nowrap;
+    }
+    .exp-company {
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      letter-spacing: 2px; color: var(--teal-bright);
+      margin-bottom: 18px;
+    }
+    .exp-company span { color: var(--muted); font-style: italic; }
+    .exp-sub {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--teal-bright); margin: 18px 0 10px;
+    }
+    .exp-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .exp-list li {
+      font-size: 14px; color: #7a8a9a; line-height: 1.75;
+      padding-left: 20px; position: relative;
+    }
+    .exp-list li::before {
+      content: '▸'; position: absolute; left: 0;
+      color: var(--teal-bright); font-size: 10px; top: 3px;
+    }
+    .exp-list b { color: var(--text); }
+
+    /* ── EDUCATION ─────────────────────────────────────── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3px;
+    }
+    .edu-card {
+      background: var(--black2);
+      border-bottom: 3px solid transparent;
+      padding: 24px 22px;
+      transition: border-bottom-color 0.3s, transform 0.3s;
+    }
+    .edu-card:hover {
+      border-bottom-color: var(--teal-bright);
+      transform: translateY(-3px);
+    }
+    .edu-issuer {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--teal-bright); margin-bottom: 8px;
+    }
+    .edu-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px; letter-spacing: 1px;
+      color: #fff; margin-bottom: 6px;
+    }
+    .edu-date { font-size: 13px; color: var(--muted); }
+    .edu-skills {
+      font-size: 12px; color: #445566;
+      margin-top: 8px; font-style: italic; line-height: 1.5;
+    }
+
+    /* ── HOBBIES ───────────────────────────────────────── */
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 3px;
+    }
+    .hobby-card {
+      background: var(--black2);
+      border-top: 3px solid var(--purple);
+      padding: 28px 24px;
+      position: relative; overflow: hidden;
+      transition: border-top-color 0.3s, background 0.3s, transform 0.3s;
+    }
+    .hobby-card::after {
+      content: attr(data-icon);
+      position: absolute; right: 14px; bottom: 6px;
+      font-size: 68px; opacity: 0.06; pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .hobby-card:hover {
+      border-top-color: var(--teal-bright);
+      background: rgba(0,120,140,0.05);
+      transform: translateY(-4px);
+    }
+    .hobby-card:hover::after { opacity: 0.12; transform: scale(1.1); }
+    .hobby-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+    .hobby-label {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--teal-bright); margin-bottom: 8px;
+    }
+    .hobby-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px; letter-spacing: 1px;
+      color: #fff; margin-bottom: 10px;
+    }
+    .hobby-desc { font-size: 14px; color: #7a8a9a; line-height: 1.7; }
+    .hobby-desc a { color: var(--teal-bright); text-decoration: none; }
+    .hobby-desc a:hover { text-decoration: underline; }
+
+    /* ── CONTACT ───────────────────────────────────────── */
+    .contact-banner {
+      background: var(--black2);
+      border: 1px solid rgba(0,189,207,0.18);
+      border-left: 5px solid var(--teal-bright);
+      padding: 24px 32px;
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap; margin-bottom: 28px;
+    }
+    .contact-pulse {
+      width: 11px; height: 11px;
+      background: var(--teal-bright); border-radius: 50%;
+      box-shadow: 0 0 10px var(--teal-bright);
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    .contact-banner-text { font-size: 15px; color: #9aaabb; }
+    .contact-banner-text b { color: var(--teal-bright); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 3px;
+    }
+    .contact-card {
+      background: var(--black2);
+      border-top: 3px solid var(--purple);
+      padding: 22px 20px;
+      text-decoration: none; color: var(--text);
+      display: flex; align-items: center; gap: 16px;
+      transition: border-top-color 0.3s, background 0.3s, transform 0.3s;
+    }
+    .contact-card:hover {
+      border-top-color: var(--teal-bright);
+      background: var(--teal-dim);
+      transform: translateY(-3px);
+      color: var(--teal-bright);
+    }
+    .contact-icon {
+      font-size: 24px; flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: rgba(0,120,140,0.12);
+      border: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-info {}
+    .contact-label {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--teal-bright); margin-bottom: 4px;
+    }
+    .contact-value { font-size: 14px; color: var(--text); word-break: break-all; }
+
+    /* ── FOOTER ────────────────────────────────────────── */
+    footer {
+      background: var(--black2);
+      border-top: 1px solid var(--rule);
+      padding: 28px 40px;
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px; letter-spacing: 3px; color: var(--teal-bright);
+      text-decoration: none;
+    }
+    .footer-links { display: flex; gap: 2px; }
+    .footer-links a {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 1px; color: var(--muted);
+      text-decoration: none; padding: 6px 12px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .footer-links a:hover { color: var(--teal-bright); border-color: var(--rule); background: var(--teal-dim); }
+    .footer-copy {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+    }
+    .footer-note {
+      width: 100%; text-align: center;
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 1px; color: #2a3a48; margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* ── ANIMATIONS ────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%     { transform: translateX(-50%) translateY(8px); }
+    }
+    @keyframes pulse { 0%,100%{opacity:1;}50%{opacity:0.3;} }
+
+    /* ── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .topnav { padding: 0 16px; }
+      .topnav-links a { padding: 6px 8px; font-size: 9px; letter-spacing: 1px; }
+      .wrap { padding: 60px 20px; }
+      .hero-stats { flex-wrap: wrap; }
+      .stat { padding: 14px 20px; }
+      footer { padding: 20px; flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== STICKY NAV ===== -->
+<nav class="topnav">
+  <a href="#top" class="topnav-brand">ZH</a>
+  <div class="topnav-links">
+    <a href="#summary">Summary</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero" id="top">
+  <div class="hero-inner">
+
+    <div class="hero-tag">Johannesburg, South Africa · Remote-Ready · Available Now</div>
+
+    <img
+      src="https://github.com/ZeeHuna.png"
+      alt="Zola Huna Profile Photo"
+      class="hero-photo"
+      onerror="this.style.display='none'"
+    />
+
+    <h1 class="hero-name">
+      Zola
+      <span>Huna.</span>
+    </h1>
+
+    <div class="hero-role">Business Analyst · Data Analytics &amp; Reporting</div>
+    <p class="hero-sub">Google Certified · Power BI · SQL · Tableau · R · Remote-Ready</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Years Analytics</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Accounts Managed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30%</div>
+        <div class="stat-label">Efficiency Gained</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Data Accuracy</div>
+      </div>
+    </div>
+
+    <div class="hero-nav">
+      <a href="#experience" class="hero-btn primary">View Experience</a>
+      <a href="#education" class="hero-btn outline">Certifications</a>
+      <a href="#hobbies" class="hero-btn purple-outline">Hobbies</a>
+      <a href="#contact" class="hero-btn outline">Contact Me</a>
+    </div>
+
+  </div>
+  <div class="hero-deco">Z</div>
+  <div class="scroll-hint">↓ scroll</div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ===== SUMMARY ===== -->
+<div class="wrap" id="summary">
+  <span class="sec-eyebrow">Who I Am</span>
+  <h2 class="sec-title">Professional <span class="acc">Summary</span></h2>
+  <div class="sec-rule"></div>
+
+  <div class="summary-box">
+    Detail-oriented and highly analytical <b>Business Analyst</b> with <b>6+ years of experience</b>
+    collecting, cleaning, analyzing, and interpreting complex operational datasets in high-volume
+    environments at <b>DHL Express</b> and <b>Woolworths South Africa</b>.
+    Google Data Analytics Professional Certified with hands-on proficiency in
+    <b>Microsoft Power BI, Advanced Excel, SQL, Tableau, and R</b>.
+    Proven track record of building interactive dashboards, developing KPI reporting frameworks,
+    identifying operational inefficiencies, and delivering data-driven recommendations that drove a
+    <b>30% improvement in processing efficiency</b>. A proactive, autonomous professional with strong
+    written and verbal communication skills — experienced translating complex data into clear,
+    actionable insights for cross-functional stakeholders and executive leadership.
+    <b>Remote-ready and immediately available.</b>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ===== CORE COMPETENCIES ===== -->
+<div class="wrap">
+  <span class="sec-eyebrow">What I Bring</span>
+  <h2 class="sec-title">Core <span class="pacc">Competencies</span></h2>
+  <div class="sec-rule purple"></div>
+
+  <div class="comp-grid">
+    <div class="comp-item"><b>Data Analytics &amp; BI:</b>&nbsp; Power BI Dashboard Automation, Tableau, R, SQL</div>
+    <div class="comp-item"><b>Advanced Excel:</b>&nbsp; Pivot Tables, VLOOKUP, Data Modelling, Statistical Analysis</div>
+    <div class="comp-item"><b>KPI Reporting:</b>&nbsp; Performance Monitoring, Dashboard Development, Trend Analysis</div>
+    <div class="comp-item"><b>Process Improvement:</b>&nbsp; Efficiency Optimisation, Operational Bottleneck Analysis</div>
+    <div class="comp-item"><b>Stakeholder Management:</b>&nbsp; Reporting, Presentations, Cross-Functional Collaboration</div>
+    <div class="comp-item"><b>Technical Literacy:</b>&nbsp; Python, JavaScript, Network Security, Cybersecurity</div>
+    <div class="comp-item"><b>Data Integrity:</b>&nbsp; Cleaning, Transformation, Accuracy &amp; Audit-Ready Records</div>
+    <div class="comp-item"><b>Remote Operations:</b>&nbsp; Autonomous, Self-Managed, Proactive Communication</div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ===== EXPERIENCE ===== -->
+<div class="wrap" id="experience">
+  <span class="sec-eyebrow">Career Journey</span>
+  <h2 class="sec-title">Professional <span class="acc">Experience</span></h2>
+  <div class="sec-rule"></div>
+
+  <!-- DHL -->
+  <div class="exp-card">
+    <div class="exp-top">
+      <div class="exp-title">Operations &amp; Data Analytics Coordinator</div>
+      <div class="exp-date">Jul 2020 – Present</div>
+    </div>
+    <div class="exp-company">
+      DHL Express &nbsp;·&nbsp;
+      <span>O.R. Tambo International Airport, Johannesburg — Reporting &amp; Performance Analysis</span>
+    </div>
+
+    <div class="exp-sub">Data Analysis, Dashboards &amp; KPI Reporting</div>
+    <ul class="exp-list">
+      <li>Collected, cleaned, and analyzed large operational datasets daily — tracking shipment performance, billing accuracy, clearance timelines, and cost allocation metrics across <b>500+ active accounts</b> and multiple business lines</li>
+      <li>Developed and maintained interactive performance dashboards and structured KPI reports using <b>Power BI and Advanced Excel</b> — providing operations leadership with real-time visibility into key performance trends and operational bottlenecks</li>
+      <li>Applied SQL queries, pivot tables, VLOOKUP, and advanced Excel formulas to interrogate datasets, model data relationships, and surface actionable insights for strategic decision-making</li>
+      <li>Used <b>Tableau and R</b> for deeper statistical analysis and data visualization, producing clear visual representations of complex operational trends for non-technical stakeholder audiences</li>
+    </ul>
+
+    <div class="exp-sub">Process Improvement &amp; Achievements</div>
+    <ul class="exp-list">
+      <li>Identified process inefficiencies and operational bottlenecks through data analysis — implementing improvements that reduced processing cycle times by <b>30%</b></li>
+      <li>Maintained audit-ready records with a <b>97% accuracy rate</b> across high-volume multi-entity accounts</li>
+      <li>Prepared and presented clear data-driven findings and operational recommendations to <b>senior stakeholders and leadership</b> teams</li>
+      <li>Collaborated cross-functionally with operations, finance, compliance, and logistics teams — delivering analytical solutions aligned to each team's objectives</li>
+    </ul>
+  </div>
+
+  <!-- Woolworths -->
+  <div class="exp-card">
+    <div class="exp-top">
+      <div class="exp-title">Coordinator Controller — Data Reporting &amp; Operational Analysis</div>
+      <div class="exp-date">2017 – 2019</div>
+    </div>
+    <div class="exp-company">
+      Woolworths South Africa &nbsp;·&nbsp;
+      <span>Alberton, South Africa</span>
+    </div>
+    <ul class="exp-list">
+      <li>Analyzed and reported on financial and operational data across multiple divisions — producing structured performance reports, variance analyses, and trend summaries for executive leadership decision-making</li>
+      <li>Identified data discrepancies, reporting inconsistencies, and process gaps across business units — recommending corrective actions that improved reporting accuracy and operational consistency</li>
+      <li>Maintained accurate data records and audit-ready documentation across all operational and financial reporting systems, ensuring data integrity and regulatory compliance</li>
+    </ul>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ===== EDUCATION ===== -->
+<div class="wrap" id="education">
+  <span class="sec-eyebrow">Credentials</span>
+  <h2 class="sec-title">Education &amp; <span class="acc">Certifications</span></h2>
+  <div class="sec-rule"></div>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-issuer">Google / Coursera</div>
+      <div class="edu-name">Google Data Analytics Professional Certificate</div>
+      <div class="edu-date">Aug 2022 – Mar 2023</div>
+      <div class="edu-skills">SQL · R · Tableau · Advanced Excel · Data Cleaning · Dashboard Development · Statistical Analysis · Data Visualisation</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-issuer">Google / Coursera</div>
+      <div class="edu-name">Google Cybersecurity Professional Certificate</div>
+      <div class="edu-date">Apr 2025 – May 2025</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-issuer">Boston City Campus, Alberton · DHL Express Bursary</div>
+      <div class="edu-name">Secure Infrastructure Technician Certificate</div>
+      <div class="edu-date">Mar 2024 – Mar 2025</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-issuer">Self-Directed / Professional Development</div>
+      <div class="edu-name">Microsoft Power BI Training</div>
+      <div class="edu-date">Ongoing</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-issuer">Udemy · Angela Yu</div>
+      <div class="edu-name">Full-Stack Web Development Bootcamp</div>
+      <div class="edu-date">2025 – In Progress</div>
+      <div class="edu-skills">HTML · CSS · JavaScript · Node.js · React · Databases</div>
+    </div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ===== HOBBIES ===== -->
+<div class="wrap" id="hobbies">
+  <span class="sec-eyebrow">Beyond the Data</span>
+  <h2 class="sec-title">Hobbies &amp; <span class="pacc">Interests</span></h2>
+  <div class="sec-rule purple"></div>
+
+  <div class="hobby-grid">
+    <div class="hobby-card" data-icon="📊">
+      <span class="hobby-icon">📊</span>
+      <div class="hobby-label">Analytics</div>
+      <div class="hobby-title">Sports Stats</div>
+      <div class="hobby-desc">Deep-diving into NBA player efficiency ratings, football league trends, and sports analytics dashboards. Data never sleeps.</div>
+    </div>
+    <div class="hobby-card" data-icon="💻">
+      <span class="hobby-icon">💻</span>
+      <div class="hobby-label">Building</div>
+      <div class="hobby-title">Web Development</div>
+      <div class="hobby-desc">Coding full-stack projects and building my portfolio on <a href="https://github.com/ZeeHuna" target="_blank">GitHub · ZeeHuna</a>. Always shipping something new.</div>
+    </div>
+    <div class="hobby-card" data-icon="🔐">
+      <span class="hobby-icon">🔐</span>
+      <div class="hobby-label">Tech</div>
+      <div class="hobby-title">Cybersecurity &amp; Blockchain</div>
+      <div class="hobby-desc">Exploring cybersecurity protocols, the future of Blockchain/Crypto, and the rapidly evolving landscape of digital security.</div>
+    </div>
+    <div class="hobby-card" data-icon="🐝">
+      <span class="hobby-icon">🏀</span>
+      <div class="hobby-label">Sport</div>
+      <div class="hobby-title">NBA — Hornets Fan 🐝</div>
+      <div class="hobby-desc">Proud Charlotte Hornets supporter. Basketball teaches strategy, teamwork, and resilience — values that carry into every professional challenge.</div>
+    </div>
+    <div class="hobby-card" data-icon="🎬">
+      <span class="hobby-icon">🎬</span>
+      <div class="hobby-label">Entertainment</div>
+      <div class="hobby-title">Cinema</div>
+      <div class="hobby-desc">A love for powerful storytelling — Training Day, Django Unchained, The Lion King. Great films, like great data, tell a story that hits different.</div>
+    </div>
+    <div class="hobby-card" data-icon="🐾">
+      <span class="hobby-icon">🐶</span>
+      <div class="hobby-label">Lifestyle</div>
+      <div class="hobby-title">Dog Person 🐾</div>
+      <div class="hobby-desc">Proudly a dog person. Loyal, energetic, full of heart — everything you want in a teammate, colleague, and best friend.</div>
+    </div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ===== CONTACT ===== -->
+<div class="wrap" id="contact">
+  <span class="sec-eyebrow">Let's Connect</span>
+  <h2 class="sec-title">The <span class="acc">Uplink</span></h2>
+  <div class="sec-rule"></div>
+
+  <div class="contact-banner">
+    <div class="contact-pulse"></div>
+    <div class="contact-banner-text">
+      <b>Available Now</b> — Actively seeking Data Analytics and Business Analyst roles.
+      Remote-ready for full-time opportunities worldwide.
+    </div>
+  </div>
+
+  <div class="contact-grid">
+    <a href="mailto:zolahuna.zo@gmail.com" class="contact-card">
+      <div class="contact-icon">📧</div>
+      <div class="contact-info">
+        <div class="contact-label">Email</div>
+        <div class="contact-value">zolahuna.zo@gmail.com</div>
+      </div>
+    </a>
+    <a href="tel:+27659489509" class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div class="contact-info">
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">+27 65 948 9509</div>
+      </div>
+    </a>
+    <a href="https://linkedin.com/in/zola-huna-aa7b51241" target="_blank" class="contact-card">
+      <div class="contact-icon">💼</div>
+      <div class="contact-info">
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">linkedin.com/in/zola-huna</div>
+      </div>
+    </a>
+    <a href="https://github.com/ZeeHuna" target="_blank" class="contact-card">
+      <div class="contact-icon">💻</div>
+      <div class="contact-info">
+        <div class="contact-label">GitHub</div>
+        <div class="contact-value">github.com/ZeeHuna</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="stripe"></div>
+
+<footer>
+  <a href="#top" class="footer-brand">Zola Huna</a>
+  <div class="footer-links">
+    <a href="#summary">Summary</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#contact">Contact</a>
+    <a href="#top">↑ Top</a>
+  </div>
+  <div class="footer-copy">© 2026 Zola Huna · Johannesburg, South Africa</div>
+  <div class="footer-note">This project was completed using strictly HTML &amp; CSS for Capstone Project 1 · Hornets Forever 🐝</div>
+</footer>
+
+</body>
+</html>
